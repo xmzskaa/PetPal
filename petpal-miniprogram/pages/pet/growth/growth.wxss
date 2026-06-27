@@ -1,0 +1,76 @@
+/* 成长记录页 */
+.pet-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50rpx 30rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.pet-avatar-lg {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+
+.pet-name-lg {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 16rpx;
+}
+
+.pet-breed-lg {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-top: 6rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 20rpx 30rpx;
+}
+
+/* 时间线 */
+.timeline {
+  padding: 0 30rpx 30rpx;
+}
+
+.timeline-item {
+  display: flex;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: 8rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.timeline-content {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.timeline-date {
+  font-size: 22rpx;
+  color: var(--text-light);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.timeline-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+  line-height: 1.6;
+}

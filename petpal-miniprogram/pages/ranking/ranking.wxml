@@ -1,0 +1,45 @@
+<!-- PetPal 宠伴 - 排行榜 -->
+<view class="page-container">
+
+  <!-- 分类切换 -->
+  <view class="category-tabs">
+    <view class="tab-item {{currentCategory === item.key ? 'active' : ''}}"
+          wx:for="{{categories}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="switchCategory">
+      <text>{{item.icon}}</text>
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 加载 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="spinner"></view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{rankings.length === 0}}">
+    <text>🏆</text>
+    <text>还没有宠物上榜</text>
+    <text class="empty-hint">快去创建宠物档案来参赛吧！</text>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="ranking-list" wx:else>
+    <view class="ranking-item {{index < 3 ? 'top-three' : ''}}"
+          wx:for="{{rankings}}" wx:key="rank">
+      <view class="rank-badge {{index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : ''}}">
+        <text>{{item.rank}}</text>
+      </view>
+      <image class="rank-avatar" src="{{item.pet.avatar || '/assets/default-pet.png'}}" mode="aspectFill" />
+      <view class="rank-info">
+        <text class="rank-name">{{item.pet.name}}</text>
+        <text class="rank-breed">{{item.pet.breed || '未知品种'}}</text>
+      </view>
+      <view class="rank-votes">
+        <text class="vote-count">{{item.votes}}</text>
+        <text class="vote-label">票</text>
+      </view>
+      <view class="vote-btn" data-petid="{{item.pet.id}}" bindtap="vote">投票</view>
+    </view>
+  </view>
+</view>

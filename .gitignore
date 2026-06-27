@@ -1,0 +1,37 @@
+# PetPal .gitignore
+
+## Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+env/
+
+## Environment
+.env
+
+## Database
+*.db
+*.sqlite
+*.sqlite3
+
+## Uploads
+petpal-backend/uploads/*
+!petpal-backend/uploads/.gitkeep
+
+## IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+## OS
+.DS_Store
+Thumbs.db
+
+## WeChat Dev
+project.config.json

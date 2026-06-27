@@ -1,0 +1,127 @@
+/* 排行榜页 */
+.category-tabs {
+  display: flex;
+  background: #fff;
+  padding: 20rpx;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx;
+  font-size: 24rpx;
+  border-radius: 16rpx;
+  color: var(--text-secondary);
+}
+
+.tab-item.active {
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab-item text:first-child {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 排行列表 */
+.ranking-list {
+  padding: 0 30rpx 30rpx;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.ranking-item.top-three {
+  background: linear-gradient(135deg, #FFFBEB, #FFF8E1);
+}
+
+.rank-badge {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  margin-right: 20rpx;
+}
+
+.rank-badge.gold { background: #FFD700; color: #fff; }
+.rank-badge.silver { background: #C0C0C0; color: #fff; }
+.rank-badge.bronze { background: #CD7F32; color: #fff; }
+
+.rank-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.rank-breed {
+  font-size: 22rpx;
+  color: var(--text-light);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.rank-votes {
+  display: flex;
+  align-items: baseline;
+  margin-right: 20rpx;
+}
+
+.vote-count {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.vote-label {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-left: 4rpx;
+}
+
+.vote-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 12rpx 28rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+}
+
+.vote-btn:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 10rpx;
+}

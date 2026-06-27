@@ -1,0 +1,71 @@
+/* 我的宠物页 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.add-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+}
+
+.pet-list {
+  padding: 0 30rpx;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.pet-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.pet-info {
+  flex: 1;
+}
+
+.pet-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  display: block;
+}
+
+.pet-breed {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-top: 6rpx;
+}
+
+.pet-since {
+  font-size: 22rpx;
+  color: var(--text-light);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: var(--text-light);
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 10rpx;
+}

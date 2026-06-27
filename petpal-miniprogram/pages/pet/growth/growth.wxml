@@ -1,0 +1,35 @@
+<!-- PetPal 宠伴 - 成长记录 -->
+<view class="page-container">
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="spinner"></view>
+  </view>
+
+  <view wx:else>
+    <!-- 宠物信息 -->
+    <view class="pet-profile" wx:if="{{pet}}">
+      <image class="pet-avatar-lg" src="{{pet.avatar || '/assets/default-pet.png'}}" mode="aspectFill" />
+      <text class="pet-name-lg">{{pet.name}}</text>
+      <text class="pet-breed-lg">{{pet.breed || '未知品种'}} · {{pet.species === 'cat' ? '猫咪' : '狗狗'}}</text>
+    </view>
+
+    <!-- 成长时间线 -->
+    <view class="section-title">📈 成长记录</view>
+    <view class="empty-state" wx:if="{{growth.length === 0}}">
+      <text>📭</text>
+      <text>还没有鉴定记录</text>
+    </view>
+
+    <view class="timeline" wx:else>
+      <view class="timeline-item" wx:for="{{growth}}" wx:key="index">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <text class="timeline-date">{{item.date}}</text>
+          <text class="timeline-text">情绪：{{item.emotion}}</text>
+          <text class="timeline-text" wx:if="{{item.health_warning !== '暂无异常'}}">
+            ⚠️ {{item.health_warning}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

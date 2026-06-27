@@ -1,0 +1,111 @@
+<!-- PetPal 宠伴 - 鉴定报告页 -->
+<view class="page-container">
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="loading-text">正在加载报告...</text>
+  </view>
+
+  <!-- 报告内容 -->
+  <scroll-view wx:else class="report-scroll" scroll-y>
+
+    <!-- 头部：宠物照片 & 基本信息 -->
+    <view class="report-header">
+      <image class="pet-photo" src="{{imageUrl || '/assets/default-pet.png'}}" mode="aspectFill" />
+      <view class="pet-basic">
+        <text class="pet-name">{{report.analysis.breed.name}}</text>
+        <text class="pet-breed">纯度：{{report.analysis.breed.confidence}}</text>
+      </view>
+    </view>
+
+    <!-- 性格标签 -->
+    <view class="card tags-card" wx:if="{{report.tags}}">
+      <view class="card-title">🏷️ 性格标签</view>
+      <view class="tags-container">
+        <view class="tag" wx:for="{{report.tags}}" wx:key="index">{{item}}</view>
+      </view>
+      <view class="card-action" bindtap="generateTagCard">📤 分享性格卡</view>
+    </view>
+
+    <!-- 鉴定详情 -->
+    <view class="card">
+      <view class="card-title">🐱 品种鉴定</view>
+      <text class="card-desc">{{report.analysis.breed.description}}</text>
+    </view>
+
+    <view class="card">
+      <view class="card-title">🎂 年龄预估</view>
+      <view class="info-row">
+        <text class="info-label">估计年龄</text>
+        <text class="info-value">{{report.analysis.age.estimate}}</text>
+      </view>
+      <text class="card-desc">判断依据：{{report.analysis.age.basis}}</text>
+    </view>
+
+    <view class="card">
+      <view class="card-title">😊 情绪解读</view>
+      <view class="emotion-badge">{{report.analysis.emotion.state}}</view>
+      <text class="card-desc">{{report.analysis.emotion.detail}}</text>
+    </view>
+
+    <view class="card health-card">
+      <view class="card-title">🩺 健康初筛</view>
+      <view class="health-item">
+        <text class="health-label">毛发</text>
+        <text class="health-value">{{report.analysis.health.coat}}</text>
+      </view>
+      <view class="health-item">
+        <text class="health-label">眼睛</text>
+        <text class="health-value">{{report.analysis.health.eyes}}</text>
+      </view>
+      <view class="health-item">
+        <text class="health-label">体态</text>
+        <text class="health-value">{{report.analysis.health.posture}}</text>
+      </view>
+      <view class="health-warning" wx:if="{{report.analysis.health.warning !== '暂无异常'}}">
+        ⚠️ {{report.analysis.health.warning}}
+      </view>
+      <view class="disclaimer">{{report.analysis.health.disclaimer}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">🧠 行为解读</view>
+      <text class="card-desc">{{report.analysis.behavior.analysis}}</text>
+    </view>
+
+    <view class="card fun-card">
+      <view class="card-title">✨ 趣味冷知识</view>
+      <text class="card-desc">{{report.analysis.behavior.fun_fact}}</text>
+    </view>
+
+    <!-- 宠物情诗 -->
+    <view class="card poem-card" bindtap="generatePoem">
+      <view class="card-title">📝 AI 宠物情诗</view>
+      <view class="card-action" wx:if="{{!poemLoading}}">点击生成专属小诗 ✨</view>
+      <view wx:if="{{poemLoading}}">生成中...</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-bar">
+      <view class="action-btn save-btn" bindtap="saveToPet">💾 保存到档案</view>
+      <view class="action-btn share-btn" bindtap="onShareAppMessage">📤 分享给好友</view>
+    </view>
+
+    <view class="report-time">报告生成时间：{{report.generated_at}}</view>
+
+  </scroll-view>
+
+  <!-- 宠物情诗弹窗 -->
+  <view class="modal-overlay" wx:if="{{showPoem}}" bindtap="closePoem">
+    <view class="modal-content" catchtap>
+      <view class="modal-title">✨ AI 为你写诗</view>
+      <view class="poem-text">{{poem}}</view>
+      <view class="modal-actions">
+        <view class="modal-btn" bindtap="closePoem">关闭</view>
+        <view class="modal-btn primary" data-poem="{{poem}}" catchtap="generatePoem">换一首</view>
+      </view>
+    </view>
+  </view>
+
+</view>

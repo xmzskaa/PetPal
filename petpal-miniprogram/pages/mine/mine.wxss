@@ -1,0 +1,136 @@
+/* 个人中心 */
+.user-profile {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2F5496, #4A7BD4);
+  padding: 50rpx 30rpx;
+  color: #fff;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-right: 24rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.user-level {
+  font-size: 24rpx;
+  opacity: 0.8;
+  display: block;
+  margin-top: 6rpx;
+}
+
+/* 统计 */
+.stats-section {
+  display: flex;
+  background: #fff;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-light);
+  display: block;
+  margin-top: 6rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 20rpx 30rpx;
+}
+
+/* 历史记录 */
+.history-list {
+  padding: 0 30rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-date {
+  font-size: 24rpx;
+  color: var(--text-light);
+  display: block;
+}
+
+.history-breed {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* 菜单 */
+.menu-section {
+  background: #fff;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 10rpx;
+}

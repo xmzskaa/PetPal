@@ -1,0 +1,48 @@
+<!-- PetPal 宠伴 - 首页 -->
+<view class="page-container">
+
+  <!-- 顶部品牌区 -->
+  <view class="header-section">
+    <view class="brand-text">PetPal</view>
+    <view class="subtitle">AI 智能宠物鉴定助手</view>
+    <view class="slogan">上传一张照片，AI 帮你看懂你的毛孩子</view>
+  </view>
+
+  <!-- 拍照区域 -->
+  <view class="camera-area" bindtap="onTakePhoto">
+    <view class="camera-btn {{analyzing ? 'analyzing' : ''}}">
+      <view class="camera-icon" wx:if="{{!analyzing}}">📸</view>
+      <view class="loading-icon" wx:if="{{analyzing}}">
+        <view class="spinner"></view>
+      </view>
+      <text wx:if="{{!analyzing}}">拍照鉴定</text>
+      <text wx:if="{{analyzing}}">AI 分析中...</text>
+    </view>
+    <view class="camera-hint" wx:if="{{!analyzing}}">拍摄或上传宠物照片，立即获取鉴定报告</view>
+  </view>
+
+  <!-- 功能卡片区 -->
+  <view class="features-section">
+    <view class="feature-card" bindtap="onTakePhoto">
+      <text class="feature-icon">🐱</text>
+      <text class="feature-title">品种鉴定</text>
+      <text class="feature-desc">识别上百种猫狗品种</text>
+    </view>
+    <view class="feature-card">
+      <text class="feature-icon">😊</text>
+      <text class="feature-title">情绪解读</text>
+      <text class="feature-desc">读懂宠物的喜怒哀乐</text>
+    </view>
+    <view class="feature-card">
+      <text class="feature-icon">🩺</text>
+      <text class="feature-title">健康初筛</text>
+      <text class="feature-desc">关注毛孩子的身体状况</text>
+    </view>
+  </view>
+
+  <!-- 每日剩余次数 -->
+  <view class="daily-count" wx:if="{{user}}">
+    <text>今日免费鉴定次数：{{3 - (user.daily_count || 0)}} / 3</text>
+  </view>
+
+</view>

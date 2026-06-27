@@ -1,0 +1,62 @@
+<!-- PetPal 宠伴 - 个人中心 -->
+<view class="page-container">
+
+  <!-- 用户信息 -->
+  <view class="user-profile" wx:if="{{user}}">
+    <view class="user-avatar">{{user.nickname.charAt(0)}}</view>
+    <view class="user-info">
+      <text class="user-name">{{user.nickname}}</text>
+      <text class="user-level">{{user.level === 'free' ? '免费用户' : '会员用户'}}</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <text class="stat-number">{{stats.total}}</text>
+      <text class="stat-label">鉴定次数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.pets}}</text>
+      <text class="stat-label">宠物档案</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.days || '--'}}</text>
+      <text class="stat-label">使用天数</text>
+    </view>
+  </view>
+
+  <!-- 最近鉴定 -->
+  <view class="section-title">📋 最近鉴定记录</view>
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="spinner"></view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{reports.length === 0}}">
+    <text>📭</text>
+    <text>还没有鉴定记录</text>
+    <text class="empty-hint">去首页给毛孩子拍张照吧！</text>
+  </view>
+
+  <view class="history-list" wx:else>
+    <view class="history-item" wx:for="{{reports}}" wx:key="id"
+          data-id="{{item.id}}" data-image="{{item.image_path}}" bindtap="viewReport">
+      <view class="history-info">
+        <text class="history-date">{{item.created_at}}</text>
+        <text class="history-breed" wx:if="{{item.result.analysis.breed.name}}">
+          {{item.result.analysis.breed.name}}
+        </text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="showAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于 PetPal</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>
